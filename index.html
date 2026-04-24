@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulador de Inatro – Aprovação Garantida no Exame de Condução</title>
+  <meta name="description" content="O único simulador de exame de condução com explicações em áudio e vídeo. Prepare-se para passar no exame INATRO com confiança.">
+  <meta name="author" content="Simulador de Inatro">
+  <meta property="og:title" content="Simulador de Inatro – Aprovação Garantida no Exame de Condução">
+  <meta property="og:description" content="O único simulador com explicações em áudio e vídeo para a tua aprovação no exame INATRO.">
+  <meta property="og:type" content="website">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Facebook Pixel -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '782617524747373');
+    fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=782617524747373&ev=PageView&noscript=1"/></noscript>
+
+  <style>
+    /* ============================================
+       RESET & BASE
+       ============================================ */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #0a0e1a;
+      color: #e0e4ef;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; height: auto; display: block; }
+    ul { list-style: none; }
+
+    /* ============================================
+       CUSTOM PROPERTIES
+       ============================================ */
+    :root {
+      --primary: #ff6f04;
+      --primary-glow: rgba(255, 111, 4, 0.25);
+      --accent: #0174c7;
+      --accent-light: #2196f3;
+      --green: #00c853;
+      --green-dark: #00a344;
+      --bg-dark: #0a0e1a;
+      --bg-card: #111827;
+      --bg-card-hover: #1a2332;
+      --text-primary: #f0f2f8;
+      --text-secondary: #9ca3af;
+      --text-muted: #6b7280;
+      --border: rgba(255,255,255,0.06);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 4px 30px rgba(0,0,0,0.35);
+      --max-width: 680px;
+    }
+
+    /* ============================================
+       URGENCY BAR (top)
+       ============================================ */
+    .urgency-bar {
+      background: linear-gradient(90deg, var(--green), var(--green-dark));
+      padding: 12px 16px;
+      text-align: center;
+      font-size: 15px;
+      font-weight: 600;
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 12px rgba(0,200,83,0.25);
+    }
+
+    .urgency-bar span {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ============================================
+       HERO SECTION
+       ============================================ */
+    .hero {
+      padding: 32px 20px 16px;
+      text-align: center;
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 111, 4, 0.12);
+      border: 1px solid rgba(255, 111, 4, 0.25);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 50px;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      animation: fadeInDown 0.6s ease;
+    }
+
+    .hero-badge .pulse-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--primary);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    .hero h1 {
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+      animation: fadeInUp 0.6s ease 0.1s both;
+    }
+
+    .hero h1 .highlight {
+      color: var(--primary);
+      position: relative;
+    }
+
+    .hero .subtitle {
+      font-size: 16px;
+      color: var(--text-secondary);
+      font-weight: 400;
+      line-height: 1.6;
+      margin-bottom: 12px;
+      animation: fadeInUp 0.6s ease 0.2s both;
+    }
+
+    .hero .subtitle strong {
+      color: #fff;
+      font-weight: 600;
+    }
+
+    /* ============================================
+       PRODUCT IMAGE
+       ============================================ */
+    .product-showcase {
+      padding: 0 20px;
+      max-width: var(--max-width);
+      margin: 0 auto 24px;
+      animation: fadeInUp 0.6s ease 0.3s both;
+      text-align: center;
+    }
+
+    .product-image-wrapper {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: linear-gradient(135deg, #111827, #1e293b);
+      padding: 20px;
+      border: 1px solid var(--border);
+    }
+
+    .product-image-wrapper img {
+      margin: 0 auto;
+      max-width: 100%;
+      max-height: 480px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: var(--radius-sm);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35), 0 2px 8px rgba(255, 111, 4, 0.1);
+      image-rendering: -webkit-optimize-contrast;
+      image-rendering: crisp-edges;
+    }
+
+    .product-image-wrapper::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at 30% 30%, var(--primary-glow), transparent 60%);
+      pointer-events: none;
+      opacity: 0.4;
+    }
+
+    /* ============================================
+       VIDEO SECTION
+       ============================================ */
+    .video-section {
+      padding: 12px 20px 32px;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .video-section .section-label {
+      font-size: 14px;
+      color: var(--text-secondary);
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+
+    .video-section .section-label strong {
+      color: #fff;
+    }
+
+    .video-container {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #000;
+    }
+
+    .video-container wistia-player {
+      display: block;
+    }
+
+    /* Live viewers */
+    .live-viewers {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-top: 16px;
+    }
+
+    .live-viewers .live-dot {
+      width: 8px;
+      height: 8px;
+      background: #ef4444;
+      border-radius: 50%;
+      animation: pulse 1.5s infinite;
+    }
+
+    .live-viewers strong {
+      color: #ef4444;
+    }
+
+    /* ============================================
+       CTA SECTION
+       ============================================ */
+    .cta-section {
+      padding: 0 20px 20px;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      max-width: 420px;
+      padding: 18px 32px;
+      background: linear-gradient(135deg, var(--green), var(--green-dark));
+      color: #fff;
+      font-size: 18px;
+      font-weight: 700;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 20px rgba(0,200,83,0.3);
+      position: relative;
+      overflow: hidden;
+      text-decoration: none;
+      line-height: 1.3;
+    }
+
+    .cta-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(0,200,83,0.4);
+    }
+
+    .cta-btn:hover::before {
+      left: 100%;
+    }
+
+    .cta-btn:active {
+      transform: translateY(0);
+    }
+
+    .cta-btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      max-width: 420px;
+      padding: 16px 32px;
+      background: linear-gradient(135deg, var(--accent), #0056a8);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 600;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 20px rgba(1,116,199,0.3);
+      text-decoration: none;
+      margin-top: 12px;
+      line-height: 1.3;
+    }
+
+    .cta-btn-secondary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(1,116,199,0.4);
+    }
+
+    .cta-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 10px;
+    }
+
+    .cta-sub svg {
+      width: 14px;
+      height: 14px;
+      vertical-align: middle;
+      margin-right: 4px;
+    }
+
+    /* ============================================
+       BENEFITS SECTION
+       ============================================ */
+    .benefits {
+      padding: 24px 20px 40px;
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 28px;
+    }
+
+    .benefit-card {
+      display: flex;
+      gap: 14px;
+      padding: 18px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-bottom: 12px;
+      transition: all 0.3s ease;
+    }
+
+    .benefit-card:hover {
+      background: var(--bg-card-hover);
+      border-color: rgba(255,111,4,0.15);
+      transform: translateX(4px);
+    }
+
+    .benefit-icon {
+      flex-shrink: 0;
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 111, 4, 0.1);
+      border-radius: 10px;
+      font-size: 22px;
+    }
+
+    .benefit-text h3 {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .benefit-text p {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* ============================================
+       SOCIAL PROOF SECTION
+       ============================================ */
+    .social-proof {
+      padding: 32px 20px;
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .stat-card {
+      text-align: center;
+      padding: 16px 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .stat-card .stat-number {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--primary);
+      display: block;
+    }
+
+    .stat-card .stat-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      display: block;
+    }
+
+    /* Testimonials */
+    .testimonial-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 16px;
+      transition: all 0.3s ease;
+    }
+
+    .testimonial-card:hover {
+      border-color: rgba(255,111,4,0.15);
+    }
+
+    .testimonial-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .testimonial-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), #ff9a3c);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 16px;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .testimonial-info {
+      flex: 1;
+    }
+
+    .testimonial-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .testimonial-role {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .testimonial-stars {
+      color: #f59e0b;
+      font-size: 14px;
+      letter-spacing: 2px;
+    }
+
+    .testimonial-text {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      font-style: italic;
+    }
+
+    .testimonial-verified {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      color: var(--green);
+      margin-top: 10px;
+      font-weight: 500;
+    }
+
+    /* ============================================
+       GUARANTEE SECTION
+       ============================================ */
+    .guarantee {
+      padding: 32px 20px;
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    .guarantee-card {
+      background: linear-gradient(135deg, rgba(0,200,83,0.08), rgba(0,200,83,0.02));
+      border: 1px solid rgba(0,200,83,0.2);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      text-align: center;
+    }
+
+    .guarantee-icon {
+      font-size: 48px;
+      margin-bottom: 12px;
+    }
+
+    .guarantee-card h3 {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--green);
+      margin-bottom: 8px;
+    }
+
+    .guarantee-card p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* ============================================
+       FAQ SECTION
+       ============================================ */
+    .faq {
+      padding: 32px 20px;
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    .faq-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-bottom: 10px;
+      overflow: hidden;
+      background: var(--bg-card);
+    }
+
+    .faq-question {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 18px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+      transition: background 0.2s ease;
+    }
+
+    .faq-question:hover {
+      background: var(--bg-card-hover);
+    }
+
+    .faq-question .faq-toggle {
+      font-size: 18px;
+      color: var(--text-muted);
+      transition: transform 0.3s ease;
+      flex-shrink: 0;
+      margin-left: 12px;
+    }
+
+    .faq-item.open .faq-toggle {
+      transform: rotate(180deg);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, padding 0.35s ease;
+    }
+
+    .faq-item.open .faq-answer {
+      max-height: 300px;
+    }
+
+    .faq-answer-inner {
+      padding: 0 18px 16px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* ============================================
+       FINAL CTA
+       ============================================ */
+    .final-cta {
+      padding: 32px 20px 48px;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .final-cta h2 {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+
+    .final-cta h2 .highlight {
+      color: var(--primary);
+    }
+
+    .final-cta p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 28px;
+    }
+
+    /* ============================================
+       FOOTER
+       ============================================ */
+    .footer {
+      padding: 24px 20px 100px; /* extra bottom for sticky CTA */
+      text-align: center;
+      border-top: 1px solid var(--border);
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    .footer p {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ============================================
+       STICKY CTA (Mobile)
+       ============================================ */
+    .sticky-cta {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 99;
+      background: rgba(10,14,26,0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 12px 16px;
+      text-align: center;
+      transform: translateY(100%);
+      transition: transform 0.4s ease;
+    }
+
+    .sticky-cta.visible {
+      transform: translateY(0);
+    }
+
+    .sticky-cta .cta-btn {
+      max-width: 100%;
+      padding: 14px 24px;
+      font-size: 16px;
+    }
+
+    /* ============================================
+       SOCIAL PROOF NOTIFICATION
+       ============================================ */
+    .notification-popup {
+      position: fixed;
+      bottom: 80px;
+      left: 16px;
+      right: 16px;
+      max-width: 340px;
+      background: #fff;
+      color: #333;
+      padding: 14px 16px;
+      border-radius: 12px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+      font-size: 14px;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      z-index: 98;
+      animation: slideInNotif 0.4s ease;
+    }
+
+    .notification-popup img {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .notification-popup .notif-body {
+      flex: 1;
+    }
+
+    .notification-popup .notif-body strong {
+      color: #111;
+    }
+
+    .notification-popup .notif-body small {
+      display: block;
+      color: #999;
+      font-size: 11px;
+      margin-top: 2px;
+    }
+
+    /* ============================================
+       DIVIDER
+       ============================================ */
+    .divider {
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary), transparent);
+      border-radius: 99px;
+      margin: 0 auto 20px;
+    }
+
+    /* ============================================
+       ANIMATIONS
+       ============================================ */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+
+    @keyframes slideInNotif {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Scroll animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ============================================
+       DESKTOP STYLES
+       ============================================ */
+    @media (min-width: 768px) {
+      .hero { padding: 60px 24px 40px; }
+
+      .hero h1 { font-size: 38px; }
+
+      .hero .subtitle { font-size: 18px; }
+
+      .benefit-card { padding: 20px 24px; }
+
+      .section-title { font-size: 28px; }
+
+      .cta-btn { font-size: 20px; padding: 20px 40px; }
+
+      .sticky-cta { display: none; }
+
+      .footer { padding-bottom: 32px; }
+
+      .notification-popup { bottom: 24px; left: 24px; right: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================
+       URGENCY BAR
+       ============================================ -->
+  <div class="urgency-bar" id="urgency-bar">
+    ⏳ Oferta expira em <span id="countdown">10:00</span>
+  </div>
+
+  <!-- ============================================
+       HERO
+       ============================================ -->
+  <section class="hero" id="hero">
+    <div class="hero-badge">
+      <span class="pulse-dot"></span>
+      vagas limitadas
+    </div>
+
+    <h1>
+      O Único Simulador que
+      <span class="highlight">Explica Cada Pergunta</span>
+      em Áudio e Vídeo para <span class="highlight">Garantir Tua Aprovação</span> no Exame!
+    </h1>
+
+    <p class="subtitle">
+      Chega de reprovar! Estuda com o simulador mais completo de Moçambique e vai <strong>preparado de verdade</strong> para o exame do INATRO.
+    </p>
+  </section>
+
+
+  <!-- ============================================
+       VIDEO SECTION
+       ============================================ -->
+  <section class="video-section reveal" id="video">
+    <p class="section-label">
+      🎬 Assista <strong>1 minuto</strong> e veja como funciona
+    </p>
+
+    <div class="video-container">
+      <script src="https://fast.wistia.com/player.js" async></script>
+      <script src="https://fast.wistia.com/embed/q9aw2ryto6.js" async type="module"></script>
+      <style>
+        wistia-player[media-id='q9aw2ryto6']:not(:defined) {
+          background: center / contain no-repeat url('https://fast.wistia.com/embed/medias/q9aw2ryto6/swatch');
+          display: block;
+          filter: blur(5px);
+          padding-top: 133.33%;
+        }
+      </style>
+      <wistia-player media-id="q9aw2ryto6" aspect="0.75"></wistia-player>
+    </div>
+
+    <div class="live-viewers">
+      <span class="live-dot"></span>
+      <span>🔴 <strong id="live-count">487</strong> pessoas assistindo agora</span>
+    </div>
+  </section>
+
+  <!-- ============================================
+       CTA (Primary)
+       ============================================ -->
+  <section class="cta-section reveal">
+    <a href="https://triptronicdigital.systeme.io/teste" class="cta-btn" id="cta-free">
+      ✅ Fazer o Teste Grátis Agora
+    </a>
+
+    <a href="https://pay.lojou.app/p/DLDcK" class="cta-btn-secondary" id="cta-buy">
+      🛒 Comprar o Simulador Completo
+    </a>
+
+    <p class="cta-sub">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
+      Pagamentos via M-Pesa, e-Mola e mKesh · Acesso liberado na hora
+    </p>
+  </section>
+
+  <!-- ============================================
+       PRODUCT IMAGE (Relocated)
+       ============================================ -->
+  <div class="product-showcase reveal">
+    <div class="product-image-wrapper">
+      <img src="assets/product-hero.png" alt="Simulador de Inatro - Aplicação para exame de condução" loading="lazy" width="600" height="auto">
+    </div>
+  </div>
+
+  <!-- ============================================
+       BENEFITS
+       ============================================ -->
+  <section class="benefits reveal" id="beneficios">
+    <h2 class="section-title">Por Que Escolher o Nosso Simulador?</h2>
+    <p class="section-subtitle">Tudo que precisas para passar no exame de condução</p>
+    <div class="divider"></div>
+
+    <div class="benefit-card">
+      <div class="benefit-icon">🎥</div>
+      <div class="benefit-text">
+        <h3>Explicações em Vídeo e Áudio</h3>
+        <p>Cada pergunta tem uma explicação detalhada. Aprende o "porquê" de cada resposta e nunca mais erra.</p>
+      </div>
+    </div>
+
+    <div class="benefit-card">
+      <div class="benefit-icon">📱</div>
+      <div class="benefit-text">
+        <h3>Estuda no Telemóvel</h3>
+        <p>Acede ao simulador a qualquer hora, em qualquer lugar. Só precisas do teu telemóvel e internet.</p>
+      </div>
+    </div>
+
+    <div class="benefit-card">
+      <div class="benefit-icon">🎯</div>
+      <div class="benefit-text">
+        <h3>Perguntas Atualizadas do INATRO</h3>
+        <p>Base de dados com perguntas reais e atualizadas. Treina com o que realmente cai no exame.</p>
+      </div>
+    </div>
+
+    <div class="benefit-card">
+      <div class="benefit-icon">📊</div>
+      <div class="benefit-text">
+        <h3>Acompanha o Teu Progresso</h3>
+        <p>Vê a tua evolução, identifica os pontos fracos e foca no que realmente importa.</p>
+      </div>
+    </div>
+
+    <div class="benefit-card">
+      <div class="benefit-icon">⚡</div>
+      <div class="benefit-text">
+        <h3>Resultado Imediato</h3>
+        <p>Sabe na hora se acertaste ou erraste. Aprende com os erros instantaneamente.</p>
+      </div>
+    </div>
+
+    <div class="benefit-card">
+      <div class="benefit-icon">🏆</div>
+      <div class="benefit-text">
+        <h3>Taxa de Aprovação de +92%</h3>
+        <p>Mais de 92% dos nossos utilizadores passam no exame na primeira tentativa.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       SOCIAL PROOF
+       ============================================ -->
+  <section class="social-proof reveal" id="depoimentos">
+    <h2 class="section-title">O Que Dizem Quem Já Passou</h2>
+    <p class="section-subtitle">Milhares de aprovações em todo Moçambique</p>
+    <div class="divider"></div>
+
+    <!-- Stats -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <span class="stat-number">5.200+</span>
+        <span class="stat-label">Aprovados</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number">92%</span>
+        <span class="stat-label">Taxa de Aprovação</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number">4.9★</span>
+        <span class="stat-label">Avaliação Média</span>
+      </div>
+    </div>
+
+    <!-- Testimonials -->
+    <div class="testimonial-card">
+      <div class="testimonial-header">
+        <div class="testimonial-avatar">M</div>
+        <div class="testimonial-info">
+          <div class="testimonial-name">Mariana S.</div>
+          <div class="testimonial-role">Maputo</div>
+        </div>
+        <div class="testimonial-stars">★★★★★</div>
+      </div>
+      <p class="testimonial-text">
+        "Reprovei 2 vezes antes de usar o simulador. Com as explicações em vídeo, finalmente entendi tudo e passei de primeira! Recomendo a todos."
+      </p>
+      <span class="testimonial-verified">✓ Compra Verificada</span>
+    </div>
+
+    <div class="testimonial-card">
+      <div class="testimonial-header">
+        <div class="testimonial-avatar">E</div>
+        <div class="testimonial-info">
+          <div class="testimonial-name">Edson M.</div>
+          <div class="testimonial-role">Beira</div>
+        </div>
+        <div class="testimonial-stars">★★★★★</div>
+      </div>
+      <p class="testimonial-text">
+        "O melhor investimento que fiz! As perguntas são idênticas às do exame real. Estudei 3 dias e passei sem problemas."
+      </p>
+      <span class="testimonial-verified">✓ Compra Verificada</span>
+    </div>
+
+    <div class="testimonial-card">
+      <div class="testimonial-header">
+        <div class="testimonial-avatar">F</div>
+        <div class="testimonial-info">
+          <div class="testimonial-name">Fátima J.</div>
+          <div class="testimonial-role">Nampula</div>
+        </div>
+        <div class="testimonial-stars">★★★★★</div>
+      </div>
+      <p class="testimonial-text">
+        "Tinha muito medo do exame, mas o simulador tirou todo o stress. As explicações são claras e fáceis de entender. Passei com nota alta!"
+      </p>
+      <span class="testimonial-verified">✓ Compra Verificada</span>
+    </div>
+  </section>
+
+  <!-- ============================================
+       GUARANTEE
+       ============================================ -->
+  <section class="guarantee reveal">
+    <div class="guarantee-card">
+      <div class="guarantee-icon">🛡️</div>
+      <h3>Garantia Total de Satisfação</h3>
+      <p>
+        Se o simulador não te ajudar a melhorar a tua preparação para o exame, devolvemos o teu dinheiro. Sem perguntas, sem burocracia. O risco é 100% nosso.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============================================
+       FAQ
+       ============================================ -->
+  <section class="faq reveal" id="faq">
+    <h2 class="section-title">Perguntas Frequentes</h2>
+    <p class="section-subtitle">Tira as tuas dúvidas antes de começar</p>
+    <div class="divider"></div>
+
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        <span>O simulador funciona no telemóvel?</span>
+        <span class="faq-toggle">▼</span>
+      </div>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">
+          Sim! O simulador funciona em qualquer telemóvel, tablet ou computador com acesso à internet. Não precisa baixar nenhuma aplicação.
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        <span>As perguntas são iguais às do exame real?</span>
+        <span class="faq-toggle">▼</span>
+      </div>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">
+          Sim! A nossa base de dados é constantemente atualizada com perguntas reais do exame INATRO. Vais treinar com as mesmas perguntas que vão aparecer no teu exame.
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        <span>Posso experimentar antes de comprar?</span>
+        <span class="faq-toggle">▼</span>
+      </div>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">
+          Claro! Oferecemos um teste grátis para experimentares o simulador antes de decidir. Clica no botão "Fazer o Teste Grátis" para começar.
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        <span>Quanto tempo preciso para me preparar?</span>
+        <span class="faq-toggle">▼</span>
+      </div>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">
+          A maioria dos nossos utilizadores sente-se preparada em 3 a 7 dias de estudo com o simulador. Mas podes estudar ao teu ritmo, sem pressão.
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        <span>Como recebo o acesso após a compra?</span>
+        <span class="faq-toggle">▼</span>
+      </div>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">
+          Após o pagamento, recebes o acesso imediato por email e WhatsApp. Podes começar a estudar em menos de 2 minutos!
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       FINAL CTA
+       ============================================ -->
+  <section class="final-cta reveal">
+    <h2>Pronto Para <span class="highlight">Passar no Exame</span>?</h2>
+    <p>Junta-te a mais de 5.200 aprovados e garante a tua carta de condução.</p>
+
+    <a href="https://triptronicdigital.systeme.io/teste" class="cta-btn">
+      ✅ Começar o Teste Grátis
+    </a>
+
+    <a href="https://pay.lojou.app/p/DLDcK" class="cta-btn-secondary">
+      🛒 Comprar o Simulador Completo
+    </a>
+
+    <p class="cta-sub">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" style="width:14px;height:14px;vertical-align:middle;margin-right:4px"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
+      Pagamentos via M-Pesa, e-Mola e mKesh · Acesso liberado na hora · Garantia de satisfação
+    </p>
+  </section>
+
+  <!-- ============================================
+       FOOTER
+       ============================================ -->
+  <footer class="footer">
+    <p>© 2026 Simulador de Inatro. Todos os direitos reservados.</p>
+    <p style="margin-top:8px;">Este produto não garante aprovação. Os resultados dependem do esforço e dedicação de cada utilizador.</p>
+  </footer>
+
+  <!-- ============================================
+       STICKY CTA (Mobile)
+       ============================================ -->
+  <div class="sticky-cta" id="sticky-cta">
+    <a href="https://triptronicdigital.systeme.io/teste" class="cta-btn">
+      ✅ Fazer o Teste Grátis Agora
+    </a>
+  </div>
+
+  <!-- ============================================
+       SOCIAL PROOF NOTIFICATION
+       ============================================ -->
+  <div class="notification-popup" id="notification-popup">
+    <img id="notif-img" src="" alt="avatar">
+    <div class="notif-body">
+      <span id="notif-text"></span>
+      <small>agora mesmo</small>
+    </div>
+  </div>
+
+  <!-- ============================================
+       JAVASCRIPT
+       ============================================ -->
+  <script>
+    // =======================
+    // COUNTDOWN TIMER (10 min)
+    // =======================
+    (function() {
+      let totalSeconds = 10 * 60;
+      const el = document.getElementById('countdown');
+      const bar = document.getElementById('urgency-bar');
+
+      const timer = setInterval(() => {
+        const m = Math.floor(totalSeconds / 60);
+        const s = totalSeconds % 60;
+        el.textContent = String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+        totalSeconds--;
+
+        if (totalSeconds < 0) {
+          clearInterval(timer);
+          bar.innerHTML = '⏰ O tempo acabou! A oferta pode não estar mais disponível...';
+        }
+      }, 1000);
+    })();
+
+    // =======================
+    // LIVE VIEWERS COUNTER
+    // =======================
+    (function() {
+      const el = document.getElementById('live-count');
+      let count = Math.floor(Math.random() * 200) + 400;
+
+      function update() {
+        const delta = Math.floor(Math.random() * 11) - 5;
+        count = Math.max(380, Math.min(620, count + delta));
+        el.textContent = count;
+        setTimeout(update, Math.floor(Math.random() * 5000) + 5000);
+      }
+      update();
+    })();
+
+    // =======================
+    // STICKY CTA VISIBILITY
+    // =======================
+    (function() {
+      const sticky = document.getElementById('sticky-cta');
+      const heroSection = document.getElementById('hero');
+
+      window.addEventListener('scroll', () => {
+        const heroBottom = heroSection.getBoundingClientRect().bottom;
+        if (heroBottom < 0) {
+          sticky.classList.add('visible');
+        } else {
+          sticky.classList.remove('visible');
+        }
+      }, { passive: true });
+    })();
+
+    // =======================
+    // SCROLL REVEAL ANIMATIONS
+    // =======================
+    (function() {
+      const reveals = document.querySelectorAll('.reveal');
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+      reveals.forEach(el => observer.observe(el));
+    })();
+
+    // =======================
+    // FAQ TOGGLE
+    // =======================
+    function toggleFaq(el) {
+      const item = el.parentElement;
+      const isOpen = item.classList.contains('open');
+
+      // close all
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+
+      if (!isOpen) {
+        item.classList.add('open');
+      }
+    }
+
+    // =======================
+    // SOCIAL PROOF NOTIFICATIONS
+    // =======================
+    (function() {
+      const names = [
+        'Paula', 'Marlen', 'Júlia', 'Denilson', 'Edson', 'Fátima',
+        'Keira', 'Saimon', 'Ercílio', 'Edmilson', 'Francisco',
+        'Cleiton', 'Júnior', 'Maria', 'Carlos', 'Marta', 'Joana',
+        'Patrício', 'Ernesto', 'Filomena', 'Mariana', 'Belmira',
+        'Lurdes', 'Jéssica', 'Vanda', 'Filipe'
+      ];
+
+      const actions = [
+        'iniciou o teste grátis',
+        'comprou o simulador',
+        'acabou de se inscrever',
+        'passou no exame!'
+      ];
+
+      const colors = ['#ff6f04', '#0174c7', '#00c853', '#9c27b0', '#f44336', '#2196f3'];
+
+      const popup = document.getElementById('notification-popup');
+      const textEl = document.getElementById('notif-text');
+      const imgEl = document.getElementById('notif-img');
+
+      function getInitial(name) {
+        return name.charAt(0).toUpperCase();
+      }
+
+      function showNotification() {
+        const name = names[Math.floor(Math.random() * names.length)];
+        const action = actions[Math.floor(Math.random() * actions.length)];
+        const color = colors[Math.floor(Math.random() * colors.length)];
+
+        // Create SVG avatar with initial
+        const initial = getInitial(name);
+        const svg = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36"><rect width="36" height="36" rx="18" fill="${color}"/><text x="18" y="24" font-family="Arial" font-size="16" font-weight="bold" fill="white" text-anchor="middle">${initial}</text></svg>`)}`;
+
+        imgEl.src = svg;
+        textEl.innerHTML = `<strong>${name}</strong> ${action}`;
+
+        popup.style.display = 'flex';
+        popup.style.animation = 'none';
+        popup.offsetHeight; // trigger reflow
+        popup.style.animation = 'slideInNotif 0.4s ease';
+
+        setTimeout(() => {
+          popup.style.display = 'none';
+        }, 6000);
+      }
+
+      // Start after random delay
+      setTimeout(function loop() {
+        showNotification();
+        setTimeout(loop, Math.floor(Math.random() * 20000) + 12000);
+      }, Math.floor(Math.random() * 8000) + 5000);
+    })();
+
+    // =======================
+    // BACK BUTTON REDIRECT
+    // =======================
+    history.pushState(null, null, location.href);
+    window.addEventListener('popstate', function() {
+      window.location.href = 'https://edsonservice01.systeme.io/inatroo';
+    });
+  </script>
+
+</body>
+</html>
