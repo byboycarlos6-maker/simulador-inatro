@@ -1384,7 +1384,6 @@
 <!-- ═══════════════════════════════════════════════════════════════ -->
 <script>
   // ──── STATE ────
-  const popupAtivo = true;
   let totalAcertos = 0;
   const totalPerguntas = 12;
   let tempoRestante = 45 * 60;
@@ -1532,19 +1531,14 @@
       } catch (e) {}
     });
 
-    // Parar vídeos Wistia se a API estiver disponível
-    if (window._wq) {
-      window._wq.push({ id: "_all", onReady: function(video) {
-        video.pause();
-      }});
-    } else if (window.Wistia) {
+    // Parar vídeos Wistia nativos (web component)
+    document.querySelectorAll('wistia-player').forEach(player => {
       try {
-        document.querySelectorAll('wistia-player').forEach(player => {
-          const api = window.Wistia.api(player.getAttribute('media-id'));
-          if (api) api.pause();
-        });
-      } catch(e) {}
-    }
+        if (typeof player.pause === 'function') {
+          player.pause();
+        }
+      } catch (e) {}
+    });
   }
 
 
@@ -1690,6 +1684,7 @@
 
   // ──── RESTART ────
   function reiniciarSimulador() {
+    clearInterval(cronometroInterval);
     totalAcertos = 0;
     tempoRestante = 45 * 60;
     
